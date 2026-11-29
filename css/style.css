@@ -1,0 +1,103 @@
+:root{
+  --bg:#0a0a0b;
+  --panel:#141415;
+  --panel-2:#1a1a1c;
+  --line:rgba(255,255,255,.08);
+  --text:#ededed;
+  --muted:#8b8b92;
+  --accent:#2dd4bf;      /* dipakai tombol & link, tidak diubah */
+  --accent-ink:#042f2e;
+  --low:#a3a3a3;
+  --mid:#facc15;
+  --high:#fb923c;
+  --max:#ef4444;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.muted{color:var(--muted)}
+
+/* ===== Background foto berganti-ganti ===== */
+#bg{position:fixed;inset:0;z-index:-1;background:var(--bg)}
+.bg-layer{position:absolute;inset:0;background-size:cover;background-position:center 40%;opacity:0;transition:opacity 1s ease-in-out}
+.bg-layer.show{opacity:1}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,10,11,.78),rgba(10,10,11,.92))}
+@media (prefers-reduced-motion:reduce){.bg-layer{transition:none}}
+
+/* ===== Header ===== */
+.top{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:28px 40px 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-dot{width:14px;height:14px;border-radius:4px;background:#ededed;box-shadow:6px 6px 0 -2px #555}
+.top h1{margin:0;font-size:22px;font-weight:600;color:#fff}
+
+/* ===== Layout & panel ===== */
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px 24px;display:flex;flex-direction:column;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel-title{margin:0 0 14px;font-size:15px;font-weight:500;color:var(--muted)}
+
+/* ===== Kontrol ===== */
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.controls label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.controls .grow{flex:1;min-width:220px}
+input,select{padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f0f10;color:var(--text);font-size:15px}
+input:focus,select:focus{outline:2px solid rgba(255,255,255,.25);outline-offset:1px}
+
+/* ===== Tombol (TIDAK DIUBAH) ===== */
+.btn{padding:12px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:14px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* ===== Statistik ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.stat > span{font-size:14px}
+.stat strong{font-size:34px;font-weight:600;color:#fff;line-height:1.15}
+.stat small{font-size:12px}
+
+/* ===== Status ===== */
+.status{padding:14px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.status.error{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+
+/* ===== Peta ===== */
+.map-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.map-head .panel-title{margin:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.m-low{background:var(--low)}.dot.m-mid{background:var(--mid)}.dot.m-high{background:var(--high)}.dot.m-max{background:var(--max)}
+#map{height:420px;border-radius:14px;background:#0b0b0c;overflow:hidden}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.85) brightness(.8) contrast(.9)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel-2);color:var(--text)}
+
+/* ===== Daftar kartu ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.card:hover{border-color:rgba(255,255,255,.2)}
+.card h3{margin:0;font-size:17px;font-weight:500;color:#fff}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.badge{align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.m-low{color:var(--low);background:rgba(163,163,163,.14)}
+.m-mid{color:var(--mid);background:rgba(250,204,21,.14)}
+.m-high{color:var(--high);background:rgba(251,146,60,.14)}
+.m-max{color:#f87171;background:rgba(239,68,68,.16)}
+.center{text-align:center}
+.foot{max-width:1280px;margin:0 auto;padding:16px 40px 32px;font-size:13px}
+
+/* ===== Kartu semi-transparan agar foto latar terlihat ===== */
+.panel,.stat,.card,.status{
+  background:rgba(20,20,21,.72);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+
+/* ===== Dialog ===== */
+dialog{background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:480px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{margin:0 0 12px;font-size:20px;color:#fff}
+dialog dl{display:grid;grid-template-columns:130px 1fr;gap:8px 12px;margin:0 0 16px}
+dialog dt{color:var(--muted)}dialog dd{margin:0}
+dialog a{color:var(--accent)}
+
+/* ===== Responsif ===== */
+@media (max-width:640px){
+  .top,.wrap,.foot{padding-left:16px;padding-right:16px}
+  #map{height:300px}
+}

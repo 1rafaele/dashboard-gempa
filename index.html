@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rafael Gempa</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="bg" aria-hidden="true"><div class="bg-layer"></div><div class="bg-layer"></div></div>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#1a1a1c" stroke="rgba(255,255,255,.18)"/>
+        <polyline points="4,17 9,17 11,10 14,24 17,6 20,22 22,17 28,17" fill="none" stroke="#ededed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>DASHBOARD GEMPA DUNIA</h1>
+    </div>
+    <span class="muted">Sumber data: USGS Earthquake Hazards Program</span>
+  </header>
+
+  <main class="wrap">
+    <section class="panel controls" aria-label="Filter data">
+      <label>Rentang data
+        <select id="feed">
+          <option value="all_hour">1 jam terakhir (semua)</option>
+          <option value="all_day" selected>24 jam terakhir (semua)</option>
+          <option value="2.5_day">24 jam terakhir (M 2.5+)</option>
+          <option value="4.5_week">7 hari terakhir (M 4.5+)</option>
+        </select>
+      </label>
+      <label class="grow">Cari lokasi
+        <input id="search" type="text" placeholder="Contoh: Indonesia, Japan, Alaska...">
+      </label>
+      <label>Magnitudo minimum
+        <select id="minMag">
+          <option value="0">Semua</option>
+          <option value="2">2.0+</option>
+          <option value="4">4.0+</option>
+          <option value="5">5.0+</option>
+          <option value="6">6.0+</option>
+        </select>
+      </label>
+      <label>Urutkan
+        <select id="sort">
+          <option value="time">Terabaru</option>
+          <option value="mag">Magnitudo terbesar</option>
+        </select>
+      </label>
+      <button id="refresh" class="btn" type="button">Muat ulang</button>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan">
+      <div class="stat"><span class="muted">Total gempa</span><strong id="statTotal">-</strong></div>
+      <div class="stat"><span class="muted">Terkuat</span><strong id="statMax">-</strong><small id="statMaxPlace" class="muted"></small></div>
+      <div class="stat"><span class="muted">Rata-rata magnitudo</span><strong id="statAvg">-</strong></div>
+      <div class="stat"><span class="muted">Data dibuat USGS pukul</span><strong id="updated">-</strong></div>
+    </section>
+
+    <div id="status" class="status" hidden></div>
+
+    <section class="panel" aria-label="Peta gempa">
+      <div class="map-head">
+        <h2 class="panel-title">Sebaran gempa</h2>
+        <div class="legend">
+          <span><i class="dot m-low"></i>&lt; 3</span>
+          <span><i class="dot m-mid"></i>3 – 4.9</span>
+          <span><i class="dot m-high"></i>5 – 5.9</span>
+          <span><i class="dot m-max"></i>6+</span>
+        </div>
+      </div>
+      <div id="map"></div>
+    </section>
+
+    <h2 class="panel-title" style="margin:8px 0 -4px">Daftar gempa</h2>
+    <section id="list" class="grid" aria-label="Daftar gempa"></section>
+    <div class="center"><button id="more" class="btn" type="button" hidden>Tampilkan lebih banyak</button></div>
+  </main>
+
+  <footer class="foot muted">Dibuat dengan HTML, CSS, dan TypeScript by Rafael nih bos · Data: earthquake.usgs.gov</footer>
+
+  <dialog id="detail">
+    <div id="detailBody"></div>
+    <button id="closeDetail" class="btn" type="button">Tutup</button>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>
